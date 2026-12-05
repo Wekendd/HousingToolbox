@@ -26,13 +26,13 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
 
     @Inject(method = "keyPressed", at = @At("HEAD"))
     private void onEnterKeyPressed(KeyEvent keyEvent, CallbackInfoReturnable<Boolean> cir) {
-        if (!HousingToolboxSettings.Companion.getAnvilEnterConfirm().get()) return;
+        if (!HousingToolboxSettings.INSTANCE.getAnvilEnterConfirm().get()) return;
 
         int keyCode = keyEvent.key();
 
         if (keyCode != InputConstants.KEY_RETURN) return;
 
-        if (!HousingToolboxSettings.Companion.getAnvilEnterConfirmGlobal().get()) {
+        if (!HousingToolboxSettings.INSTANCE.getAnvilEnterConfirmGlobal().get()) {
             ItemStack item = this.menu.getSlot(0).getItem();
             if (item.isEmpty()) return;
             if (!item.is(Items.PAPER)) return;

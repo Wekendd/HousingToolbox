@@ -46,7 +46,7 @@ public abstract class SignScreenMixin extends Screen {
         *///?}
 
         if (!TextUtils.INSTANCE.isInputSign(text)) return;
-        if (!HousingToolboxSettings.Companion.getSignEnterConfirm().get()) return;
+        if (!HousingToolboxSettings.INSTANCE.getSignEnterConfirm().get()) return;
 
         int keyCode = keyEvent.key();
 
