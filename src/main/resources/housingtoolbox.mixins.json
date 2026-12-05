@@ -4,6 +4,7 @@
   "package": "dev.wekend.housingtoolbox.mixins",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "client.ProtoolWandClickMixin",
     "menu.AnvilScreenMixin",
     "menu.MenuSoundMixin",
     "menu.ScreenCloseMixin",

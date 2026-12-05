@@ -25,6 +25,10 @@
   "yacl3.config.housingtoolbox.enum.menuSounds.softer": "Softer",
   "yacl3.config.housingtoolbox.enum.menuSounds.muted": "Muted",
 
+  "yacl3.config.housingtoolbox.category.input.group.items": "Items",
+  "yacl3.config.housingtoolbox.category.input.group.items.option.protoolsClickAir": "Protools Click Air",
+  "yacl3.config.housingtoolbox.category.input.group.items.option.protoolsClickAir.description.1": "Right/left clicking air with a protool wand will set the selection corner to your position.",
+
 
   "key.category.housingtoolbox.housing": "Housing",
   "key.housingtoolbox.menu": "Open: Main Menu",
@@ -37,6 +41,9 @@
   "key.housingtoolbox.copy": "Actions: Copy",
   "key.housingtoolbox.paste": "Actions: Paste",
   "key.housingtoolbox.undo": "Actions: Undo Last Deletion",
+  "key.housingtoolbox.protool-pos1": "Protools: Region Set pos 1",
+  "key.housingtoolbox.protool-pos2": "Protools: Region Set Pos 2",
+  "key.housingtoolbox.protool-desel": "Protools: Region Deselect",
   "key.housingtoolbox.protool-copy": "Protools: Copy Selection",
   "key.housingtoolbox.protool-paste": "Protools: Paste Selection",
   "key.housingtoolbox.protool-cut": "Protools: Cut Selection",

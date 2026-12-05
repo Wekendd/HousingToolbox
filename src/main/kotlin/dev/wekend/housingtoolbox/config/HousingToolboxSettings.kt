@@ -38,6 +38,8 @@ object HousingToolboxSettings : JsonFileCodecConfig<HousingToolboxSettings>(
 
     val menuSounds by register<MenuSounds>(default = MenuSounds.DEFAULT, MenuSounds.CODEC)
 
+    val protoolsClickAir by register<Boolean>(default = true, Codec.BOOL)
+
     private val _firstLaunch by register<Boolean>(default = true, Codec.BOOL)
 
     /** True only for the very first launch after install. */

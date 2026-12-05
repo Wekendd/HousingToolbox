@@ -30,6 +30,10 @@ fun createSettingsGui(parent: Screen?): Screen = YetAnotherConfigLib(HousingTool
                 controller = enumSwitch()
             }
         }
+
+        val items by groups.registering {
+            options.register(HousingToolboxSettings.protoolsClickAir) { toggle() }
+        }
     }
 }.generateScreen(parent)
 
