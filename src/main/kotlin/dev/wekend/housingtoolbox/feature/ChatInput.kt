@@ -6,8 +6,8 @@ import dev.wekend.housingtoolbox.util.registerClientEndTick
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.network.chat.ClickEvent
-import net.minecraft.network.chat.contents.PlainTextContents
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.contents.PlainTextContents
 
 object ChatInput {
 
@@ -32,7 +32,7 @@ object ChatInput {
         registerClientEndTick { IgnoreCloseScreens.tick() }
 
         val chatScreen = if (HousingToolboxSettings.chatIncludePrevious.get() && prevInput != null) {
-            ChatScreen(prevInput, true)
+            ChatScreen(prevInput, false)
         } else {
             ChatScreen("", false)
         }
