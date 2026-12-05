@@ -27,19 +27,18 @@
 
 
   "key.category.housingtoolbox.housing": "Housing",
-  "key.housingtoolbox.menu": "Open Main Menu",
-  "key.housingtoolbox.functions": "Open Functions Menu",
-  "key.housingtoolbox.events": "Open Events Menu",
-
-  "key.housingtoolbox.search": "Search",
-  "key.housingtoolbox.back": "Back",
-  "key.housingtoolbox.nextpage": "Next Page",
-  "key.housingtoolbox.prevpage": "Previous Page",
-  "key.housingtoolbox.copy": "Copy Actions",
-  "key.housingtoolbox.paste": "Paste Actions",
-  "key.housingtoolbox.undo": "Undo Last Deletion",
-  "key.housingtoolbox.protool-copy": "Copy Protool Selection",
-  "key.housingtoolbox.protool-paste": "Paste Protool Selection",
-  "key.housingtoolbox.protool-cut": "Cut Protool Selection",
-  "key.housingtoolbox.protool-undo": "Undo Protool Action"
+  "key.housingtoolbox.menu": "Open: Main Menu",
+  "key.housingtoolbox.functions": "Open: Functions Menu",
+  "key.housingtoolbox.events": "Open: Events Menu",
+  "key.housingtoolbox.search": "Menus: Search",
+  "key.housingtoolbox.back": "Menus: Back",
+  "key.housingtoolbox.nextpage": "Menus: Next Page",
+  "key.housingtoolbox.prevpage": "Menus: Previous Page",
+  "key.housingtoolbox.copy": "Actions: Copy",
+  "key.housingtoolbox.paste": "Actions: Paste",
+  "key.housingtoolbox.undo": "Actions: Undo Last Deletion",
+  "key.housingtoolbox.protool-copy": "Protools: Copy Selection",
+  "key.housingtoolbox.protool-paste": "Protools: Paste Selection",
+  "key.housingtoolbox.protool-cut": "Protools: Cut Selection",
+  "key.housingtoolbox.protool-undo": "Protools: Undo Action"
 }
