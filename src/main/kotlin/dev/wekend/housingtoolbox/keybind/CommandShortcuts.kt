@@ -60,6 +60,12 @@ object CommandShortcuts {
                     onPress = { runIfNoScreen("paste") }
                 ),
                 KeySpec(
+                    id = "protool-cut",
+                    key = InputConstants.KEY_X,
+                    modifiers = AmecsKeyModifierCombination(false, true, false),
+                    onPress = { runIfNoScreen("cut") }
+                ),
+                KeySpec(
                     id = "protool-undo",
                     key = InputConstants.KEY_Z,
                     modifiers = AmecsKeyModifierCombination(false, true, false),
