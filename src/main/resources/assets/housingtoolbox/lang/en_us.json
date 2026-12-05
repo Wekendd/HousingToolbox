@@ -31,4 +31,8 @@
   "key.housingtoolbox.copy": "Copy Actions",
   "key.housingtoolbox.paste": "Paste Actions",
   "key.housingtoolbox.undo": "Undo Last Deletion"
+  "key.housingtoolbox.undo": "Undo Last Deletion",
+  "key.housingtoolbox.protool-copy": "Copy Protool Selection",
+  "key.housingtoolbox.protool-paste": "Paste Protool Selection",
+  "key.housingtoolbox.protool-undo": "Undo Protool Action"
 }
