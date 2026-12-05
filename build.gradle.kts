@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.2.10"
+    kotlin("jvm") version "2.5.0"
     id("dev.kikugie.loom-back-compat")
 }
 
@@ -14,12 +14,7 @@ val requiredJava: JavaVersion = when {
     else -> JavaVersion.VERSION_1_8
 }
 
-val kotlinJvmTarget = requiredJava.majorVersion.let { javaVersion ->
-    when {
-        javaVersion >= "25" -> "24"
-        else -> javaVersion
-    }
-}
+val kotlinJvmTarget = requiredJava.majorVersion
 
 
 repositories {

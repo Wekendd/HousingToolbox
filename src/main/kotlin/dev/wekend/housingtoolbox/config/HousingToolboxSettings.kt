@@ -6,7 +6,12 @@ import dev.isxander.yacl3.config.v3.register
 import dev.isxander.yacl3.config.v3.value
 import net.fabricmc.loader.api.FabricLoader
 
-open class HousingToolboxSettings(): JsonFileCodecConfig<HousingToolboxSettings>(
+    companion object {
+        val CODEC: Codec<MenuSounds> = StringRepresentable.fromEnum(MenuSounds::values)
+    }
+}
+
+object HousingToolboxSettings : JsonFileCodecConfig<HousingToolboxSettings>(
     FabricLoader.getInstance().configDir.resolve("housingtoolbox.json")
 ) {
     val anvilEnterConfirm by register<Boolean>(default = true, Codec.BOOL)
@@ -17,37 +22,19 @@ open class HousingToolboxSettings(): JsonFileCodecConfig<HousingToolboxSettings>
     val chatAutoOpen by register<Boolean>(default = true, Codec.BOOL)
     val chatIncludePrevious by register<Boolean>(default = true, Codec.BOOL)
 
+    private val _firstLaunch by register<Boolean>(default = true, Codec.BOOL)
+
+    /** True only for the very first launch after install. */
     var firstLaunch = false
-    val _firstLaunch by register<Boolean>(default = true, Codec.BOOL)
+        private set
 
-    final val allSettings = arrayOf(
-        anvilEnterConfirm,
-        anvilEnterConfirmGlobal,
-        signEnterConfirm,
-        chatAutoOpen,
-        _firstLaunch
-    )
+    init {
+        if (!loadFromFile()) saveToFile()
 
-    constructor(settings: HousingToolboxSettings) : this() {
-        this.anvilEnterConfirm.value = settings.anvilEnterConfirm.value
-        this.anvilEnterConfirmGlobal.value = settings.anvilEnterConfirmGlobal.value
-        this.signEnterConfirm.value = settings.signEnterConfirm.value
-        this.chatAutoOpen.value = settings.chatAutoOpen.value
-        this.chatIncludePrevious.value = settings.chatIncludePrevious.value
-        this._firstLaunch.value = settings._firstLaunch.value
-    }
-
-    companion object : HousingToolboxSettings() {
-        init {
-            if (!loadFromFile()) {
-                saveToFile()
-            }
-
-            if (_firstLaunch.value) {
-                firstLaunch = true
-                _firstLaunch.value = false
-                saveToFile()
-            }
+        if (_firstLaunch.value) {
+            firstLaunch = true
+            _firstLaunch.value = false
+            saveToFile()
         }
     }
 }
