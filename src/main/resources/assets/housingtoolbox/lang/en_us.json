@@ -18,6 +18,13 @@
   "yacl3.config.housingtoolbox.category.input.group.chat.option.chatIncludePrevious": "Include Previous Value",
   "yacl3.config.housingtoolbox.category.input.group.chat.option.chatIncludePrevious.description.1": "Includes the previously used value for an input in the chat box when automatically opened.",
 
+  "yacl3.config.housingtoolbox.category.input.group.menu": "Menu",
+  "yacl3.config.housingtoolbox.category.input.group.menu.option.menuSounds": "Menu Sounds",
+  "yacl3.config.housingtoolbox.category.input.group.menu.option.menuSounds.description.1": "Configures the sounds created while traversing housing menus.",
+  "yacl3.config.housingtoolbox.enum.menuSounds.default": "Default",
+  "yacl3.config.housingtoolbox.enum.menuSounds.softer": "Softer",
+  "yacl3.config.housingtoolbox.enum.menuSounds.muted": "Muted",
+
 
   "key.category.housingtoolbox.housing": "Housing",
   "key.housingtoolbox.menu": "Open Main Menu",

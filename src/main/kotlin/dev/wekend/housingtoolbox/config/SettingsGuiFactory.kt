@@ -19,21 +19,16 @@ fun createSettingsGui(parent: Screen?): Screen = YetAnotherConfigLib(HousingTool
             options.register(HousingToolboxSettings.signEnterConfirm) { toggle() }
         }
 
-            val chat by groups.registering {
-                options.register(HousingToolboxSettings.chatAutoOpen) {
-                    defaultDescription()
-                    controller = tickBox()
-                }
-                options.register(HousingToolboxSettings.chatIncludePrevious) {
-                    defaultDescription()
-                    controller = tickBox()
-                }
-            }
-        }
-    }.generateScreen(parent)
         val chat by groups.registering {
             options.register(HousingToolboxSettings.chatAutoOpen) { toggle() }
             options.register(HousingToolboxSettings.chatIncludePrevious) { toggle() }
+        }
+
+        val menu by groups.registering {
+            options.register(HousingToolboxSettings.menuSounds) {
+                defaultDescription()
+                controller = enumSwitch()
+            }
         }
     }
 }.generateScreen(parent)
