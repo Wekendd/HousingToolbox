@@ -6,7 +6,8 @@ import net.minecraft.world.level.block.entity.SignText
 object TextUtils {
     private val VALID_SIGN_TEMPLATES: List<List<String>> = listOf(
         listOf("^^^^^^", "Enter your", "search query!"),
-        listOf("^^^^^^", "Enter a word", "to filter on!")
+        listOf("^^^^^^", "Enter a word", "to filter on!"),
+        listOf("^^^^^^", "Please provide", "a priority")
     )
 
     fun isInputSign(text: SignText): Boolean {
