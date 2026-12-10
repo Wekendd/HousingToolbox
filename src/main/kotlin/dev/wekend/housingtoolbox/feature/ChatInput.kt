@@ -11,33 +11,35 @@ import net.minecraft.network.chat.contents.PlainTextContents
 
 object ChatInput {
 
-    fun onGameMessage(message: Component) {
-        if (!HousingToolboxSettings.chatAutoOpen.get()) return
+    fun registerListener() {
+        ClientReceiveMessageEvents.GAME.register { message, _ ->
+            if (!HousingToolboxSettings.chatAutoOpen.get()) return@register
 
-        val inputRequested = message.siblings.firstOrNull { sibling ->
-            (sibling.contents as? PlainTextContents.LiteralContents)?.text() == " [CANCEL]"
-        } != null
-        if (!inputRequested) return
+            val inputRequested = message.siblings.firstOrNull { sibling ->
+                (sibling.contents as? PlainTextContents.LiteralContents)?.text() == " [CANCEL]"
+            } != null
+            if (!inputRequested) return@register
 
-        val prevInput = message.siblings.firstNotNullOfOrNull { sibling ->
-            if ((sibling.contents as? PlainTextContents.LiteralContents)?.text() == " [PREVIOUS]") {
-                (sibling.style.clickEvent as? ClickEvent.SuggestCommand)?.command
-            } else null
+            val prevInput = message.siblings.firstNotNullOfOrNull { sibling ->
+                if ((sibling.contents as? PlainTextContents.LiteralContents)?.text() == " [PREVIOUS]") {
+                    (sibling.style.clickEvent as? ClickEvent.SuggestCommand)?.command
+                } else null
+            }
+
+            val client = Minecraft.getInstance()
+
+            // Ignore server's close screen packet for 20 ticks
+            IgnoreCloseScreens.startIgnoring(20)
+            ClientTickEvents.END_LEVEL_TICK.register { IgnoreCloseScreens.tick() }
+
+            val chatScreen = if (HousingToolboxSettings.chatIncludePrevious.get() && prevInput != null) {
+                ChatScreen(prevInput, false)
+            } else {
+                ChatScreen("", false)
+            }
+
+            client.currentScreen = chatScreen
         }
-
-        val client = Minecraft.getInstance()
-
-        // Ignore server's close screen packet for 2 ticks
-        IgnoreCloseScreens.startIgnoring(2)
-        registerClientEndTick { IgnoreCloseScreens.tick() }
-
-        val chatScreen = if (HousingToolboxSettings.chatIncludePrevious.get() && prevInput != null) {
-            ChatScreen(prevInput, false)
-        } else {
-            ChatScreen("", false)
-        }
-
-        client.currentScreen = chatScreen
     }
 
     object IgnoreCloseScreens {

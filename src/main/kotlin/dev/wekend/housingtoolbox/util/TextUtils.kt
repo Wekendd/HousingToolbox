@@ -11,7 +11,11 @@ object TextUtils {
 
     fun isInputSign(text: SignText): Boolean {
         val lines: List<String?> = text.getMessages(false).map { line ->
-            if (line.siblings.isEmpty()) null else line.siblings[0].tryCollapseToString()
+            if (line.siblings.isNotEmpty()) {
+                line.siblings[0].tryCollapseToString()
+            } else {
+                line.tryCollapseToString()
+            }
         }.subList(1, 4)
 
         return VALID_SIGN_TEMPLATES.stream().anyMatch { o: List<String> -> lines == o }

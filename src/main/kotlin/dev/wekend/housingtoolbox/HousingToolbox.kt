@@ -1,9 +1,10 @@
 package dev.wekend.housingtoolbox
 
+import dev.wekend.housingtoolbox.feature.AnvilInput
 import dev.wekend.housingtoolbox.feature.ChatInput
+import dev.wekend.housingtoolbox.feature.SignInput
 import dev.wekend.housingtoolbox.keybind.KeyBindings
 import net.fabricmc.api.ClientModInitializer
-import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.client.Minecraft
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -13,6 +14,7 @@ object HousingToolbox : ClientModInitializer {
     val LOGGER: Logger = LoggerFactory.getLogger("Housing Toolbox")
     const val VERSION = /*$ mod_version*/ "0.3.4";
     const val MINECRAFT = /*$ minecraft*/ "26.3";
+    const val VERSION = /*$ mod_version*/"0.3.5";
     val MC: Minecraft
         get() = Minecraft.getInstance()
 
@@ -23,7 +25,9 @@ object HousingToolbox : ClientModInitializer {
 
         LOGGER.info("Loaded Housing Toolbox v$VERSION for Minecraft $MINECRAFT.")
 
-        ClientReceiveMessageEvents.GAME.register { message, _ -> ChatInput.onGameMessage(message) }
+        ChatInput.registerListener()
+        AnvilInput.registerListener()
+        SignInput.registerListener()
 
         KeyBindings.init()
     }
