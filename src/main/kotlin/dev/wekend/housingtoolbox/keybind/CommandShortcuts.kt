@@ -5,8 +5,8 @@ import de.siphalor.amecs.key_modifiers.api.AmecsKeyModifierCombination
 import dev.wekend.housingtoolbox.HousingToolbox.MC
 import dev.wekend.housingtoolbox.keybind.KeyBindings.KeySpec
 import dev.wekend.housingtoolbox.util.currentScreen
+import dev.wekend.housingtoolbox.util.playSound
 import net.minecraft.client.gui.screens.inventory.ContainerScreen
-import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.sounds.SoundEvents
 
 object CommandShortcuts {
@@ -55,9 +55,7 @@ object CommandShortcuts {
                     modifiers = AmecsKeyModifierCombination(false, true, false),
                     onPress = { runIfNoScreen {
                         MC.connection?.sendCommand("pos1")
-                        MC.soundManager.play(
-                            SimpleSoundInstance.forUI(SoundEvents.ARROW_HIT_PLAYER, 0.1904762f, 0.2f)
-                        )
+                        playSound(SoundEvents.ARROW_HIT_PLAYER, 0.1904762f, 0.2f)
                     } }
                 ),
                 KeySpec(
@@ -66,9 +64,7 @@ object CommandShortcuts {
                     modifiers = AmecsKeyModifierCombination(false, true, false),
                     onPress = { runIfNoScreen {
                         MC.connection?.sendCommand("pos2")
-                        MC.soundManager.play(
-                            SimpleSoundInstance.forUI(SoundEvents.ARROW_HIT_PLAYER, 0.1904762f, 0.2f)
-                        )
+                        playSound(SoundEvents.ARROW_HIT_PLAYER, 0.1904762f, 0.2f)
                     } }
                 ),
                 KeySpec(

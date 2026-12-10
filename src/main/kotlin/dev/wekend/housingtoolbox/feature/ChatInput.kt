@@ -2,11 +2,11 @@ package dev.wekend.housingtoolbox.feature
 
 import dev.wekend.housingtoolbox.config.HousingToolboxSettings
 import dev.wekend.housingtoolbox.util.currentScreen
-import dev.wekend.housingtoolbox.util.registerClientEndTick
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.network.chat.ClickEvent
-import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.contents.PlainTextContents
 
 object ChatInput {

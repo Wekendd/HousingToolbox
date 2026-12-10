@@ -6,7 +6,7 @@ import de.siphalor.amecs.key_modifiers.api.AmecsKeyModifierCombination
 import de.siphalor.amecs.priority_key_mappings.api.AmecsPriorityKeyMapping
 import dev.wekend.housingtoolbox.HousingToolbox.MOD_ID
 import dev.wekend.housingtoolbox.util.inputConstantKeyboardType
-import dev.wekend.housingtoolbox.util.registerKeyMappingCompat
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper
 import net.minecraft.client.KeyMapping
 import net.minecraft.resources.Identifier
 
@@ -29,7 +29,7 @@ object KeyBindings {
     )
 
     fun register(spec: KeySpec): KeyMapping {
-        return registerKeyMappingCompat(
+        return KeyMappingHelper.registerKeyMapping(
             object: AmecsKeyMappingWithKeyModifiers(
                 Identifier.fromNamespaceAndPath(MOD_ID, spec.id),
                 spec.type,

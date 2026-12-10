@@ -6,13 +6,7 @@ plugins {
 version = "${property("mod.version")}+${stonecutter.current.version}"
 base.archivesName = property("mod.id") as String
 
-val requiredJava: JavaVersion = when {
-    stonecutter.current.parsed >= "26.1" -> JavaVersion.VERSION_25
-    stonecutter.current.parsed >= "1.20.5" -> JavaVersion.VERSION_21
-    stonecutter.current.parsed >= "1.18" -> JavaVersion.VERSION_17
-    stonecutter.current.parsed >= "1.17" -> JavaVersion.VERSION_16
-    else -> JavaVersion.VERSION_1_8
-}
+val requiredJava: JavaVersion = JavaVersion.VERSION_25
 
 val kotlinJvmTarget = requiredJava.majorVersion
 
@@ -55,23 +49,14 @@ dependencies {
     include(modImplementation("de.siphalor.amecs.amecs-key-modifiers:${property("deps.amecs_key_modifiers")}")!!)
     include(modImplementation("de.siphalor.amecs.amecs-priority-key-mappings:${property("deps.amecs_priority_key_mappings")}")!!)
 
-    if (stonecutter.current.parsed >= "26.1") {
-        fapi(
-            "fabric-lifecycle-events-v1",
-            "fabric-resource-loader-v0",
-            "fabric-content-registries-v0",
-            "fabric-message-api-v1",
-            "fabric-key-mapping-api-v1"
-        )
-    } else {
-        fapi(
-            "fabric-lifecycle-events-v1",
-            "fabric-resource-loader-v0",
-            "fabric-content-registries-v0",
-            "fabric-message-api-v1",
-            "fabric-key-binding-api-v1"
-        )
-    }
+    fapi(
+        "fabric-lifecycle-events-v1",
+        "fabric-screen-api-v1",
+        "fabric-resource-loader-v0",
+        "fabric-content-registries-v0",
+        "fabric-message-api-v1",
+        "fabric-key-mapping-api-v1"
+    )
 
     modRuntimeOnly("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
     modRuntimeOnly("me.djtheredstoner:DevAuth-fabric:1.2.2")

@@ -5,7 +5,6 @@ import dev.wekend.housingtoolbox.config.HousingToolboxSettings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
@@ -17,6 +16,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import static dev.wekend.housingtoolbox.util.CompatKt.playSound;
 
 @Mixin(Minecraft.class)
 public class ProtoolWandClickMixin {
@@ -32,13 +33,6 @@ public class ProtoolWandClickMixin {
         }
     }
 
-    @Unique
-    private void playSound() {
-        Minecraft MC = HousingToolbox.INSTANCE.getMC();
-        MC.getSoundManager().play(
-                SimpleSoundInstance.forUI(SoundEvents.ARROW_HIT_PLAYER, 0.1904762f, 0.2f)
-        );
-    }
 
     @Unique
     private boolean housingtoolbox$aimingAtAir() {
@@ -59,7 +53,7 @@ public class ProtoolWandClickMixin {
         // System.out.println(player.getMainHandItem().getComponentsPatch());
         if (housingtoolbox$isProtoolWand(player.getMainHandItem())) {
             sendCommand("pos2");
-            playSound();
+            playSound(SoundEvents.ARROW_HIT_PLAYER, 0.1904762f, 0.2f);
         }
     }
 
@@ -69,7 +63,7 @@ public class ProtoolWandClickMixin {
         if (player == null || !housingtoolbox$aimingAtAir()) return;
         if (housingtoolbox$isProtoolWand(player.getMainHandItem())) {
             sendCommand("pos1");
-            playSound();
+            playSound(SoundEvents.ARROW_HIT_PLAYER, 0.1904762f, 0.2f);
         }
     }
 }
