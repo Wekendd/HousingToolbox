@@ -19,6 +19,7 @@ jobs:
           - 26.1.x
           - 26.2.x
           - 26.3.x
+          - 26.4.x
 
     steps:
       - name: Check out repository

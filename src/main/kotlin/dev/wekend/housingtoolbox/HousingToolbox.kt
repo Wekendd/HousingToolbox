@@ -12,9 +12,8 @@ import org.slf4j.LoggerFactory
 object HousingToolbox : ClientModInitializer {
     const val MOD_ID = "housingtoolbox"
     val LOGGER: Logger = LoggerFactory.getLogger("Housing Toolbox")
-    const val VERSION = /*$ mod_version*/ "0.3.4";
-    const val MINECRAFT = /*$ minecraft*/ "26.3";
     const val VERSION = /*$ mod_version*/"0.3.5";
+    const val MINECRAFT = /*$ minecraft*/"26.4";
     val MC: Minecraft
         get() = Minecraft.getInstance()
 
